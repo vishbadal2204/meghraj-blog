@@ -1,4 +1,5 @@
 import db from "../lib/db.js";
+import { DEFAULT_ADMIN_EMAIL, DEFAULT_ADMIN_PASSWORD, hashPassword } from "../lib/auth";
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
@@ -59,4 +60,15 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 `);
 
+const existingAdmin = db
+  .prepare("SELECT id FROM users WHERE email = ?")
+  .get(DEFAULT_ADMIN_EMAIL);
+
+if (!existingAdmin) {
+  db.prepare(
+    `INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)`
+  ).run("System Admin", DEFAULT_ADMIN_EMAIL, hashPassword(DEFAULT_ADMIN_PASSWORD), "admin");
+}
+
 console.log("✅ Database initialized successfully.");
+console.log(`👤 Admin login ready at ${DEFAULT_ADMIN_EMAIL} / ${DEFAULT_ADMIN_PASSWORD}`);
