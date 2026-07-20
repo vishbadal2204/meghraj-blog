@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createTag, deleteTag, updateTag } from "../../actions";
-import db from "../../../../lib/db";
+import db from "../../../../../lib/db";
 
 export default async function ManageTagsPage() {
   const tags = db.prepare("SELECT id, name, slug FROM tags ORDER BY id DESC").all() as Array<{ id: number; name: string; slug: string }>;

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createCategory, deleteCategory, updateCategory } from "../../actions";
-import db from "../../../../lib/db";
+import db from "../../../../../lib/db";
 
 export default async function ManageCategoriesPage() {
   const categories = db.prepare("SELECT id, name, slug FROM categories ORDER BY id DESC").all() as Array<{ id: number; name: string; slug: string }>;

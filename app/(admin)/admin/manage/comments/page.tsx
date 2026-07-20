@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createComment, deleteComment, updateComment } from "../../actions";
-import db from "../../../../lib/db";
+import db from "../../../../../lib/db";
 
 export default async function ManageCommentsPage() {
   const comments = db.prepare("SELECT id, post_id, name, email, comment, status FROM comments ORDER BY id DESC").all() as Array<{ id: number; post_id: number; name: string; email: string; comment: string; status: string }>;

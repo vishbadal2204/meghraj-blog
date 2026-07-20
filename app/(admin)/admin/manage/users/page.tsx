@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createUser, deleteUser, updateUser } from "../../actions";
-import db from "../../../../lib/db";
+import db from "../../../../../lib/db";
 
 export default async function ManageUsersPage() {
   const users = db.prepare("SELECT id, name, email, role FROM users ORDER BY id DESC").all() as Array<{ id: number; name: string; email: string; role: string }>;

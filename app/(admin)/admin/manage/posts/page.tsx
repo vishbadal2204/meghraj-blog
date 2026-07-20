@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createPost, deletePost, updatePost } from "../../actions";
-import db from "../../../../lib/db";
+import db from "../../../../../lib/db";
 
 export default async function ManagePostsPage() {
   const posts = db.prepare("SELECT id, title, slug, status, excerpt, content, category_id FROM posts ORDER BY id DESC").all() as Array<{ id: number; title: string; slug: string; status: string; excerpt: string; content: string; category_id: number | null }>;

@@ -2,8 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import db from "../../lib/db";
-import { getSessionUser, hashPassword } from "../../lib/auth";
+import db from "../../../lib/db";
+import { getSessionUser, hashPassword } from "../../../lib/auth";
 import slugify from "slugify";
 
 async function ensureAdmin() {
